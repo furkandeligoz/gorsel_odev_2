@@ -1,0 +1,51 @@
+
+    
+<!-- VÜCUT KİTLE İNDEKSİ  -->
+    
+    
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Odev2_Gorsel.Sayfalar.Vki"
+             Title="VKİ Hesaplama">
+
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+
+            <Label Text="Vücut Kitle İndeksi" Style="{StaticResource PageTitle}" />
+
+            <!-- Kilo ve boy seçimi -->
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Style="{StaticResource CardLayout}">
+
+                    <!-- Kilo -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Kilo" Style="{StaticResource FieldLabel}" />
+                        <Label x:Name="WeightValueLabel" Grid.Column="1" Text="70,0 kg" Style="{StaticResource ValueLabel}" />
+                    </Grid>
+                    <!-- Her hareketle VKİ yeniden hesaplanır -->
+                    <Slider x:Name="WeightSlider" Minimum="30" Maximum="200" Value="70"
+                            ValueChanged="OnMeasurementChanged" />
+
+                    <!-- Boy -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Boy" Style="{StaticResource FieldLabel}" />
+                        <Label x:Name="HeightValueLabel" Grid.Column="1" Text="170,0 cm" Style="{StaticResource ValueLabel}" />
+                    </Grid>
+                    <Slider x:Name="HeightSlider" Minimum="120" Maximum="220" Value="170"
+                            ValueChanged="OnMeasurementChanged" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Sonuç -->
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Style="{StaticResource CardLayout}">
+                    <Label x:Name="BmiValueLabel" Text="24,22" Style="{StaticResource BigNumber}" />
+                    <Label x:Name="BmiCategoryLabel" Text="Normal Kilolu" Style="{StaticResource CenterValue}" />
+                    <Label Text="VKİ = Kilo (kg) / (Boy (m) x Boy (m))" Style="{StaticResource HintLabel}"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

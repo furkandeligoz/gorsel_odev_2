@@ -1,0 +1,35 @@
+
+<!-- ANA SAYFA -->
+    
+    
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Odev2_Gorsel.Sayfalar.AnaSayfa"
+             Title="Ana Sayfa">
+
+  
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+
+            <!-- Çerçeve -->
+            <Border Style="{StaticResource HomeCard}">
+                <VerticalStackLayout Spacing="22" HorizontalOptions="Center">
+
+                    <!-- Profil Resmi -->
+                    <Border Style="{StaticResource ProfileFrame}">
+                        <Image Source="profile.png" Aspect="AspectFill" />
+                    </Border>
+
+                    <!-- Ad Soyad -->
+                    <Border Style="{StaticResource NameBox}">
+                        <Label Text="Furkan Ahmet DELİGÖZ" Style="{StaticResource CenterTitle}" />
+                    </Border>
+
+                    <!-- Üniversite -->
+                    <Label Text="Bartın Üniversitesi - Bilgisayar Mühendisliği" Style="{StaticResource CenterText}" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

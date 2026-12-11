@@ -1,0 +1,208 @@
+﻿
+    
+    
+    
+    <ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+
+
+    <!-- Genel Stiller -->
+
+    <!-- Shell rengi -->
+    <Style TargetType="Shell" ApplyToDerivedTypes="True">
+        <Setter Property="Shell.BackgroundColor" Value="{StaticResource Primary}" />
+        <Setter Property="Shell.ForegroundColor" Value="White" />
+        <Setter Property="Shell.TitleColor" Value="White" />
+    </Style>
+
+    <!-- Tüm sayfaların arka planı -->
+    <Style TargetType="ContentPage" ApplyToDerivedTypes="True">
+        <Setter Property="BackgroundColor" Value="{DynamicResource PageBackground}" />
+    </Style>
+
+    <!-- Tüm butonlar -->
+    <Style TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+        <Setter Property="TextColor" Value="White" />
+        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="HeightRequest" Value="48" />
+        <Setter Property="FontAttributes" Value="Bold" />
+    </Style>
+
+    <!-- Tüm giriş kutuları (Entry) -->
+    <Style TargetType="Entry">
+        <Setter Property="TextColor" Value="{StaticResource MainText}" />
+        <Setter Property="BackgroundColor" Value="{StaticResource InputBackground}" />
+        <Setter Property="HeightRequest" Value="48" />
+    </Style>
+
+    <!-- Tüm Pickerkar -->
+    <Style TargetType="Picker">
+        <Setter Property="TextColor" Value="{StaticResource MainText}" />
+        <Setter Property="TitleColor" Value="{StaticResource MutedText}" />
+        <Setter Property="BackgroundColor" Value="{StaticResource InputBackground}" />
+    </Style>
+
+    <!-- Tüm Sliderlar -->
+    <Style TargetType="Slider">
+        <Setter Property="MinimumTrackColor" Value="{StaticResource Primary}" />
+        <Setter Property="MaximumTrackColor" Value="{StaticResource SoftBorder}" />
+        <Setter Property="ThumbColor" Value="{StaticResource Primary}" />
+    </Style>
+
+    <!-- Tüm etiketlerin varsayılan görünümü -->
+    <Style TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource MainText}" />
+        <Setter Property="FontSize" Value="14" />
+    </Style>
+
+
+
+    <!-- Sayfa düzeni -->
+    <Style x:Key="PageLayout" TargetType="VerticalStackLayout">
+        <Setter Property="Padding" Value="20" />
+        <Setter Property="Spacing" Value="16" />
+    </Style>
+
+    <!-- Kartın düzeni -->
+    <Style x:Key="CardLayout" TargetType="VerticalStackLayout">
+        <Setter Property="Spacing" Value="12" />
+    </Style>
+
+    <!-- Kartın içi -->
+    <Style x:Key="Card" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="#B3FFFFFF" />
+        <Setter Property="Stroke" Value="{StaticResource MainText}" />
+        <Setter Property="StrokeThickness" Value="2" />
+        <Setter Property="Padding" Value="18" />
+    </Style>
+
+    <!-- Kartın çerçevesi -->
+    <Style x:Key="HomeCard" TargetType="Border" BasedOn="{StaticResource Card}">
+        <Setter Property="Padding" Value="30" />
+    </Style>
+
+    <!--  Ad soyad dikdörtgeni (Ana Sayfa) -->
+    <Style x:Key="NameBox" TargetType="Border">
+        <Setter Property="Stroke" Value="{StaticResource MainText}" />
+        <Setter Property="StrokeThickness" Value="2" />
+        <Setter Property="Padding" Value="14,10" />
+        <Setter Property="MinimumWidthRequest" Value="240" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+    </Style>
+
+    <!-- Profil resmi çerçevesi (Ana Sayfa) -->
+    <Style x:Key="ProfileFrame" TargetType="Border">
+        <Setter Property="WidthRequest" Value="160" />
+        <Setter Property="HeightRequest" Value="160" />
+        <Setter Property="Stroke" Value="{StaticResource MainText}" />
+        <Setter Property="StrokeThickness" Value="8" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <Setter Property="StrokeShape">
+            <Setter.Value>
+                <RoundRectangle CornerRadius="80" />
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Label Stilleri -->
+
+    <!-- Sayfa başlığı -->
+    <Style x:Key="PageTitle" TargetType="Label">
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{StaticResource MainText}" />
+    </Style>
+
+    <!-- Açıklama başlığı -->
+    <Style x:Key="FieldLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{StaticResource LabelText}" />
+    </Style>
+
+    <!-- Sonuç değerlerinin yazısı -->
+    <Style x:Key="ValueLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{StaticResource Primary}" />
+    </Style>
+
+    <!-- Küçük gri bilgi yazısı -->
+    <Style x:Key="HintLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="TextColor" Value="{StaticResource MutedText}" />
+    </Style>
+
+    <!--  İsim (Ana Sayfa) -->
+    <Style x:Key="CenterTitle" TargetType="Label">
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+    </Style>
+
+    <!--  Normal yazı (Ana Sayfa) -->
+    <Style x:Key="CenterText" TargetType="Label">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="TextColor" Value="{StaticResource MutedText}" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+    </Style>
+
+    <!-- Büyük Sayı (VKİ) -->
+    <Style x:Key="BigNumber" TargetType="Label">
+        <Setter Property="FontSize" Value="44" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{StaticResource Primary}" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+    </Style>
+
+    <!-- Kategori Yazısı (VKİ) -->
+    <Style x:Key="CenterValue" TargetType="Label" BasedOn="{StaticResource ValueLabel}">
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+    </Style>
+
+    <!-- kırmızı / yeşil / mavi etiketler (Renk sayfası) -->
+    <Style x:Key="KirmiziYazi" TargetType="Label" BasedOn="{StaticResource FieldLabel}">
+        <Setter Property="TextColor" Value="#DC2626" />
+    </Style>
+    <Style x:Key="YesilYazi" TargetType="Label" BasedOn="{StaticResource FieldLabel}">
+        <Setter Property="TextColor" Value="#15803D" />
+    </Style>
+    <Style x:Key="MaviYazi" TargetType="Label" BasedOn="{StaticResource FieldLabel}">
+        <Setter Property="TextColor" Value="#1D4ED8" />
+    </Style>
+
+    <!-- #RRGGBB renk kodu yazısı (Renk sayfası) -->
+    <Style x:Key="ColorCode" TargetType="Label">
+        <Setter Property="FontSize" Value="22" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="VerticalTextAlignment" Value="Center" />
+    </Style>
+
+    <!-- Slider ve Button Stilleri -->
+
+    <Style x:Key="KirmiziSlider" TargetType="Slider">
+        <Setter Property="MinimumTrackColor" Value="#EF4444" />
+        <Setter Property="ThumbColor" Value="#DC2626" />
+    </Style>
+    <Style x:Key="YesilSlider" TargetType="Slider">
+        <Setter Property="MinimumTrackColor" Value="#22C55E" />
+        <Setter Property="ThumbColor" Value="#15803D" />
+    </Style>
+    <Style x:Key="MaviSlider" TargetType="Slider">
+        <Setter Property="MinimumTrackColor" Value="#3B82F6" />
+        <Setter Property="ThumbColor" Value="#1D4ED8" />
+    </Style>
+
+    <!-- Küçük buton (Kopyala) -->
+    <Style x:Key="SmallButton" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+        <Setter Property="TextColor" Value="White" />
+        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="HeightRequest" Value="40" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontAttributes" Value="Bold" />
+    </Style>
+
+</ResourceDictionary>

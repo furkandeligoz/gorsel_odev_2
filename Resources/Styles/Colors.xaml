@@ -1,0 +1,17 @@
+﻿
+    
+    
+<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!--  RENKLER  -->
+    <Color x:Key="Primary">#099230</Color>
+    <Color x:Key="PageBackground">#F5F6FA</Color>
+    <Color x:Key="CardBackground">#FFFFFF</Color>
+    <Color x:Key="MainText">#172033</Color>
+    <Color x:Key="MutedText">#64748B</Color>
+    <Color x:Key="LabelText">#475569</Color>
+    <Color x:Key="SoftBorder">#E2E8F0</Color>
+    <Color x:Key="InputBackground">#F8FAFC</Color>
+</ResourceDictionary>

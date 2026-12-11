@@ -1,0 +1,67 @@
+
+<!-- KREDİ SAYFASI -->
+    
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Odev2_Gorsel.Sayfalar.KrediHesap"
+             Title="Kredi Hesaplama">
+
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+
+            <Label Text="Kredi Hesaplama" Style="{StaticResource PageTitle}" />
+
+            <!-- Kullanıcıdan alınan bilgiler -->
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Style="{StaticResource CardLayout}">
+
+                    <!-- Kredi türü seçimi -->
+                    <Label Text="Kredi türü" Style="{StaticResource FieldLabel}" />
+                    <Picker x:Name="LoanTypePicker" Title="Kredi türü seçiniz"
+                            SelectedIndexChanged="OnLoanTypeChanged" />
+                    
+                    <!-- Kredi türünün vergi oranları -->
+                    <Label x:Name="TaxInfoLabel" Style="{StaticResource HintLabel}" />
+
+                    <!-- Kredi tutarı -->
+                    <Label Text="Kredi tutarı (₺)" Style="{StaticResource FieldLabel}" />
+                    <Entry x:Name="AmountEntry" Placeholder="Örn. 100000" Text="100000" Keyboard="Numeric" />
+
+                    <!-- Yıllık faiz oranı -->
+                    <Label Text="Yıllık faiz oranı (%)" Style="{StaticResource FieldLabel}" />
+                    <Entry x:Name="AnnualRateEntry" Placeholder="Örn. 24" Text="24" Keyboard="Numeric" />
+
+                    <!-- Vade miktarı -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Vade" Style="{StaticResource FieldLabel}" />
+                        <Label x:Name="TermValueLabel" Grid.Column="1" Text="36 ay" Style="{StaticResource ValueLabel}" />
+                    </Grid>
+                    <!-- Vade slider ı -->
+                    <Slider x:Name="TermSlider" Minimum="1" Maximum="120" Value="36"
+                            ValueChanged="OnTermValueChanged" />
+
+                    <!-- Hesapla butonu -->
+                    <Button Text="HESAPLA" Clicked="OnCalculateClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            
+            
+            <!-- Sonuç alanı -->
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="10">
+                    <Label Text="Aylık taksit" Style="{StaticResource FieldLabel}" />
+                    <Label x:Name="MonthlyPaymentLabel" Grid.Column="1" Text="-" Style="{StaticResource ValueLabel}" />
+
+                    <Label Grid.Row="1" Text="Toplam ödeme" Style="{StaticResource FieldLabel}" />
+                    <Label x:Name="TotalPaymentLabel" Grid.Row="1" Grid.Column="1" Text="-" Style="{StaticResource ValueLabel}" />
+
+                    <Label Grid.Row="2" Text="Toplam faiz" Style="{StaticResource FieldLabel}" />
+                    <Label x:Name="TotalInterestLabel" Grid.Row="2" Grid.Column="1" Text="-" Style="{StaticResource ValueLabel}" />
+                </Grid>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
